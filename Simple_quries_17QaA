@@ -1,0 +1,163 @@
+SQL Practice Questions (Relational Databases & Simple Queries)
+
+Assume the table is named STUDENT with the fields:
+AdmNo, Name, Class, Section, Gender, DOB, Marks, Stream, City, Fee
+
+Question 1
+
+Write a query to display the Admission Number, Name (as Student_Name), Marks, and Marks after adding 5 grace marks for every student.
+
+SELECT AdmNo,
+       Name AS Student_Name,
+       Marks,
+       Marks + 5 AS Grace_Marks
+FROM STUDENT;
+Question 2
+
+Write a query to display the names of all cities without any duplicate values.
+
+SELECT DISTINCT City
+FROM STUDENT;
+Question 3
+
+Write a query to display the details of students who have scored 80 or more marks.
+
+SELECT *
+FROM STUDENT
+WHERE Marks >= 80;
+Question 4
+
+Write a query to display the details of students who are either in Class 12 with marks at least 75 or who are not from Delhi.
+
+SELECT *
+FROM STUDENT
+WHERE (Class=12 AND Marks>=75)
+      OR NOT City='Delhi';
+Question 5
+
+Write a query to display the names and marks of students whose marks are between 70 and 90 and who belong to Delhi or Mumbai.
+
+SELECT Name, Marks
+FROM STUDENT
+WHERE Marks BETWEEN 70 AND 90
+AND City IN ('Delhi','Mumbai');
+Question 6
+
+Write a query to display the details of students whose name starts with 'A', ends with 'a', has 'a' as the second letter, or contains 'an'.
+
+SELECT *
+FROM STUDENT
+WHERE Name LIKE 'A%'
+   OR Name LIKE '%a'
+   OR Name LIKE '_a%'
+   OR Name LIKE '%an%';
+Question 7
+
+Write a query to display the records of students whose fee is either NULL or not NULL.
+
+SELECT *
+FROM STUDENT
+WHERE Fee IS NULL
+   OR Fee IS NOT NULL;
+Question 8
+
+Write a query to display the Name, Marks, and City of students scoring at least 60 marks, sorted by City in ascending order and Marks in descending order.
+
+SELECT Name,Marks,City
+FROM STUDENT
+WHERE Marks>=60
+ORDER BY City ASC,
+         Marks DESC;
+Question 9
+
+Write a query to display the rounded marks, absolute difference between marks and 80, remainder when marks are divided by 5, and the value of 2 raised to the power 3.
+
+SELECT
+ROUND(Marks),
+ABS(Marks-80),
+MOD(Marks,5),
+POWER(2,3)
+FROM STUDENT;
+Question 10
+
+Write a query to display the name in uppercase, lowercase, its length, first three characters, last two characters, and four characters starting from the second character.
+
+SELECT
+UPPER(Name),
+LOWER(Name),
+LENGTH(Name),
+LEFT(Name,3),
+RIGHT(Name,2),
+MID(Name,2,4)
+FROM STUDENT;
+Question 11
+
+Write a query to display the student's name and city as a single string, remove leading spaces, remove trailing spaces, and replace the letter 'A' with 'X' in the name.
+
+SELECT
+CONCAT(Name,'-',City),
+LTRIM('  ABC'),
+RTRIM('ABC  '),
+REPLACE(Name,'A','X')
+FROM STUDENT;
+Question 12
+
+Write a query to display the current date, current date and time, year of birth, month of birth, and day of birth of every student.
+
+SELECT
+CURDATE(),
+NOW(),
+YEAR(DOB),
+MONTH(DOB),
+DAY(DOB);
+Question 13
+
+Write a query to display the total number of students, sum of marks, average marks, minimum marks, and maximum marks.
+
+SELECT
+COUNT(*),
+SUM(Marks),
+AVG(Marks),
+MIN(Marks),
+MAX(Marks)
+FROM STUDENT;
+Question 14
+
+Write a query to display the total number of students and average marks of students from Delhi.
+
+SELECT
+COUNT(*),
+AVG(Marks)
+FROM STUDENT
+WHERE City='Delhi';
+Question 15
+
+Write a query to display each city along with the number of students and the average marks of students in that city.
+
+SELECT City,
+COUNT(*),
+AVG(Marks)
+FROM STUDENT
+GROUP BY City;
+Question 16
+
+Write a query to display the cities having an average marks greater than 80 along with their average marks.
+
+SELECT City,
+AVG(Marks)
+FROM STUDENT
+GROUP BY City
+HAVING AVG(Marks)>80;
+Question 17
+
+Write a query to display the city, number of students, and average marks (rounded to two decimal places) of students whose marks are between 60 and 100 and whose names start with 'A'. Display only those cities whose average marks are at least 75, sorted in descending order of average marks.
+
+SELECT City,
+COUNT(*) AS Students,
+ROUND(AVG(Marks),2) AS Average
+FROM STUDENT
+WHERE Marks BETWEEN 60 AND 100
+AND Name LIKE 'A%'
+GROUP BY City
+HAVING AVG(Marks)>=75
+ORDER BY Average DESC;
